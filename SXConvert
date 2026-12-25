@@ -616,8 +616,6 @@ convYd2AButton.grid(row=rowN, column=2, sticky=(N, S, W, E))
 toolTip = Hovertip(convYd2AButton,'Convert from yards\nto all other units', hover_delay=ToolTipDelay)
 rowN+=1
 precFrame.grid(row=rowN, column=1, columnspan=2, sticky=(N, S, W, E))
-#precSLabel.grid(row=rowN, column=0, sticky=(N, S, W, E))
-#precSpin.grid(row=rowN, column=1, columnspan=1, sticky=(N, W))
 precSLabel.grid(row=0, column=0, columnspan=1, sticky=(N, E))
 precSpin.grid(row=0, column=1, columnspan=1, sticky=(N, E))
 rowN=0
