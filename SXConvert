@@ -1,6 +1,7 @@
 #!/usr/bin/env -S python3
 
-# version 1.1.5 - 20261222230344 - Tidied up code and embedded icon within
+# version 1.1.6 - 20261223091217 - Cleaned up a lot of commented code
+# version 1.1.5 - 20261222230344 - Implemented crc32 checksum for integrity
 # version 1.1.4 - 20261221124809 - Tidied up code and embedded icon within
 # version 1.1.3 - 20231213161842 - Improved focus and calculations accuracy
 # version 1.1.2 - 20231212214614 - Changed some variable names for clarity
@@ -347,6 +348,8 @@ def clearOne():
     rootW.focus_get().insert(0, 0.0)
   except:
     pass
+  # The following is a bad idea and disrupts the UI workflow, DO NOT UNCOMMENT
+  # clearOneButton.focus_set()
 
 def mQuit():
   try:
@@ -354,6 +357,7 @@ def mQuit():
       fileContents = resourceFile.read()
       qExit = re.search('qExit.*=.*True', fileContents)
   except:
+    #qExit = None
     qExit = True
   if not qExit:
     qExit = messagebox.askyesno(title=exitButtonText, message=exitMessageText)
@@ -400,8 +404,6 @@ programName = os.path.basename(sys.argv[0])
 textfile = open(fullPathPN, 'r')
 filetext = textfile.read()
 textfile.close()
-#m=re.search('^\#\sversion\s\d+\.\d+\.\d+\s-\s\d{14}\s-\s.*$', filetext)
-#m=re.search('version\s\d+\.\d+\.\d+\s', filetext)
 m=re.search('\d+\.\d+\.\d+', filetext)
 result = m.group(0) if m else ""
 
@@ -532,7 +534,6 @@ distPcEntry = Entry(distFrame, textvariable=distPc, width=EntryWidth, relief=SUN
 convPc2AButton = Button(distFrame, text=convPc2AButtonText, command=lambda: pc2A(), width=ButtonWidth, relief=RAISED)
 
 precSLabel = Label(precFrame, text=prSLabelText, state='normal', anchor='e')
-#precSpin = Spinbox(precFrame, textvariable=precision, width = 4, state="disabled", from_=0, to=16)
 precSpin = Spinbox(precFrame, textvariable=precision, command=lambda: updateAll(), width = 4, state="normal", from_=0, to=5, justify="right")
 
 tempFrame.grid(row=0, column=0, sticky=(N, S, W, E))
