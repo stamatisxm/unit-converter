@@ -27,13 +27,6 @@ from tkinter import *
 from tkinter import messagebox
 from idlelib.tooltip import Hovertip
 
-# print('sys.argv[0]: ' , sys.argv[0])
-# sys.argv[0]
-# print(__file__)
-# __file__
-# print(os.path.basename(__file__))
-# os.path.basename(__file__)
-
 bufferSize = 16384
 
 with open(__file__, 'r') as thisFile:
@@ -42,19 +35,14 @@ with open(__file__, 'r') as thisFile:
       programVersion = re.search('\d+\.\d+\.\d+', line).group()
       break
 thisFile.close()
-#print(programVersion)
 
 with open(__file__, 'rb') as thisFile:
   crcValue = 0
   while chunk := thisFile.read(bufferSize):
     crcValue = zlib.crc32(chunk, crcValue)
 thisFile.close()
-#print(crcValue)
 
-#crcHexValue=hex(crcValue)
 crcHexValue=f"0x{crcValue:X}"
-#f"0x{crcHexValue:X}"
-#print(crcHexValue)
 
 try:
   with open(os.environ.get('HOME') + '/.SXConvertrc') as resourceFile:
@@ -359,8 +347,6 @@ def clearOne():
     rootW.focus_get().insert(0, 0.0)
   except:
     pass
-  # The following is a bad idea and disrupts the UI workflow, DO NOT UNCOMMENT
-  # clearOneButton.focus_set()
 
 def mQuit():
   try:
@@ -368,7 +354,6 @@ def mQuit():
       fileContents = resourceFile.read()
       qExit = re.search('qExit.*=.*True', fileContents)
   except:
-    #qExit = None
     qExit = True
   if not qExit:
     qExit = messagebox.askyesno(title=exitButtonText, message=exitMessageText)
@@ -423,9 +408,7 @@ result = m.group(0) if m else ""
 temperatureParse()
 energyParse()
 
-#rootW.geometry('480x320+256+256')
 rootW.resizable(0, 0)
-#rootW.title(programName + " v" + result)
 rootW.title(programName + " v" + programVersion + " - CRC: " + crcHexValue)
 
 rootW.columnconfigure(0, weight=1)
@@ -439,7 +422,6 @@ energyFrame.columnconfigure(tuple(range(3)), weight=1)
 distFrame = LabelFrame(rootW, text=" Distance ", padx=0, pady=0, borderwidth=2, relief=GROOVE)
 distFrame.columnconfigure(tuple(range(3)), weight=1)
 
-#precFrame = LabelFrame(distFrame, text=" Precision ", padx=0, pady=0, borderwidth=2, relief=GROOVE)
 precFrame = LabelFrame(distFrame, padx=0, pady=0, borderwidth=2, relief=GROOVE)
 precFrame.columnconfigure(tuple(range(3)), weight=1)
 
@@ -496,8 +478,6 @@ resetButton = Button(buttonFrame, text=resetButtonText, command=lambda: \
   distLy.set(0.00) or\
   distPc.set(0.00) or\
   resetButton.focus_set(), width=1, relief=RAISED)
-
-# resetButton.focus_set()
 
 distAnLabel = Label(distFrame, text=dAnLabelText, anchor='e')
 distAnEntry = Entry(distFrame, textvariable=distAn, width=EntryWidth, relief=SUNKEN, justify='right')
