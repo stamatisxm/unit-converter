@@ -27,7 +27,7 @@ from tkinter import *
 from tkinter import messagebox
 from idlelib.tooltip import Hovertip
 
-bufferSize = 16384
+bufferSize = 1048576
 
 with open(__file__, 'r') as thisFile:
   for line in thisFile:
