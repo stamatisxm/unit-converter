@@ -1,4 +1,4 @@
-# unit-converter
+# SXConvert
 Quick conversion between various units for Temperature, Energy and Length
 ![image](images/SXConvert_v1.1.5_Usage.png)
 
