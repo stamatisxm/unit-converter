@@ -1,6 +1,8 @@
 # SXConvert v1.1.6
-<img width="32px" height="32px" src="https://github.com/stamatisxm/SXConvert/blob/main/.local/share/icons/SXConvert.png" />
+<img width="32px" height="32px" src="https://github.com/stamatisxm/SXConvert/blob/main/.local/share/icons/SXConvert.png"></img>
+
 Quick conversion between various units for Temperature, Energy and Distance
+
 ![image](images/SXConvert_v1.1.6_Usage.png)
 
 <!-- ![image](https://github.com/stamatisxm/unit-converter/assets/12468393/421100ca-78ed-4adc-87c2-8b541f6d32bd) -->
