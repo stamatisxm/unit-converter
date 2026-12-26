@@ -1,5 +1,5 @@
 # SXConvert v1.1.6
-<image width="32" height="32" src=".local/share/icons/SXConvert.png" />
+![image width="32" height="32"](.local/share/icons/SXConvert.png)
 Quick conversion between various units for Temperature, Energy and Distance
 ![image](images/SXConvert_v1.1.6_Usage.png)
 
